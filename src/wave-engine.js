@@ -240,11 +240,25 @@ export class BuildingWaveEngine {
       ['coalesce', ['feature-state', 'scale'], 0],
     ]);
 
-    map.setPaintProperty(BUILDING_LAYER_ID, 'fill-extrusion-opacity', [
-      '*',
-      0.88,
-      ['coalesce', ['feature-state', 'opacity'], 0],
-    ]);
+    // Per-feature fill-extrusion-opacity was added in MapLibre GL JS v6;
+    // gracefully fall back to a constant opacity on MapLibre GL JS v5.
+    const styleLayer = map.style?.getLayer?.(BUILDING_LAYER_ID);
+    const opacitySpec =
+      styleLayer?._transitionablePaint?._values?.['fill-extrusion-opacity']?.property
+        ?.specification;
+    const supportsDataDrivenOpacity = opacitySpec
+      ? opacitySpec['property-type'] === 'data-driven'
+      : true;
+
+    if (supportsDataDrivenOpacity) {
+      map.setPaintProperty(BUILDING_LAYER_ID, 'fill-extrusion-opacity', [
+        '*',
+        0.88,
+        ['coalesce', ['feature-state', 'opacity'], 0],
+      ]);
+    } else {
+      map.setPaintProperty(BUILDING_LAYER_ID, 'fill-extrusion-opacity', 0.88);
+    }
 
     this._applyColorExpression();
 
