@@ -1,4 +1,4 @@
-# MapLibre 3D Splash Wave
+# MapLibre GL 3D Splash Wave
 
 An interactive recreation of the radial 3D building loading wave—where buildings emerge from the center outward like a pond ripple or shockwave—built with **MapLibre GL JS** and **OpenFreeMap (Liberty)**.
 

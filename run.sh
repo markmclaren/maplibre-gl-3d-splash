@@ -13,5 +13,5 @@ if [ ! -d "node_modules" ]; then
   npm install
 fi
 
-echo "Starting MapLibre 3D Splash Wave dev server..."
+echo "Starting MapLibre GL 3D Splash Wave dev server..."
 exec npm run dev -- --open "$@"

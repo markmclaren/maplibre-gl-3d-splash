@@ -1,5 +1,5 @@
 {
-  "name": "maplibre-3d-splash",
+  "name": "maplibre-gl-3d-splash",
   "version": "1.0.0",
   "private": true,
   "type": "module",
