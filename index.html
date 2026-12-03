@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Building Splash Wave | MapLibre GL JS &amp; OpenFreeMap</title>
+  </head>
+  <body>
+    <main class="map-stage" aria-label="Interactive 3D city map">
+      <div id="map" class="map-canvas"></div>
+    </main>
+
+    <aside class="control-dock" aria-label="Wave controls">
+      <header class="dock-header">
+        <div class="dock-title-group">
+          <h1 class="dock-title">3D Splash Wave</h1>
+          <p class="dock-subtitle">MapLibre GL JS + OpenFreeMap Liberty</p>
+        </div>
+        <button
+          id="toggle-dock-btn"
+          type="button"
+          class="icon-btn"
+          aria-expanded="true"
+          aria-controls="dock-body"
+          aria-label="Collapse wave controls"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
+            <path
+              d="M5 12.5 10 7.5l5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div id="dock-body" class="dock-body">
+        <p class="hint-banner">
+          Click anywhere on the map to launch a radial wave from that point.
+        </p>
+
+        <section class="control-section" aria-labelledby="mode-heading">
+          <h2 id="mode-heading" class="section-label">Wave Profile</h2>
+          <div class="segmented-group" role="group" aria-labelledby="mode-heading">
+            <button type="button" class="seg-btn" data-mode="ripple" aria-pressed="true">
+              Ripple
+            </button>
+            <button type="button" class="seg-btn" data-mode="shockwave" aria-pressed="false">
+              Shockwave
+            </button>
+            <button type="button" class="seg-btn" data-mode="calm" aria-pressed="false">
+              Calm Rise
+            </button>
+          </div>
+        </section>
+
+        <div class="action-row">
+          <button id="replay-btn" type="button" class="primary-btn">
+            Replay Wave
+          </button>
+          <button id="pause-btn" type="button" class="secondary-btn" disabled>
+            Pause
+          </button>
+        </div>
+
+        <section class="control-section" aria-labelledby="cities-heading">
+          <h2 id="cities-heading" class="section-label">City Skylines</h2>
+          <div id="city-list" class="chip-grid" role="group" aria-labelledby="cities-heading"></div>
+        </section>
+
+        <section class="control-section" aria-labelledby="tuning-heading">
+          <h2 id="tuning-heading" class="section-label">Wave Tuning</h2>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="speed-slider">Wave Speed</label>
+              <output id="speed-value" for="speed-slider" class="slider-output">620 m/s</output>
+            </div>
+            <input
+              id="speed-slider"
+              type="range"
+              min="180"
+              max="1600"
+              step="20"
+              value="620"
+              aria-valuetext="620 meters per second"
+            />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="band-slider">Wavefront Width</label>
+              <output id="band-value" for="band-slider" class="slider-output">260 m</output>
+            </div>
+            <input
+              id="band-slider"
+              type="range"
+              min="80"
+              max="600"
+              step="10"
+              value="260"
+              aria-valuetext="260 meters"
+            />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="overshoot-slider">Crest Bounce</label>
+              <output id="overshoot-value" for="overshoot-slider" class="slider-output">22%</output>
+            </div>
+            <input
+              id="overshoot-slider"
+              type="range"
+              min="0"
+              max="60"
+              step="2"
+              value="22"
+              aria-valuetext="22 percent overshoot"
+            />
+          </div>
+
+          <div class="toggle-row">
+            <label class="checkbox-label" for="ring-toggle">
+              <input id="ring-toggle" type="checkbox" checked />
+              <span>Ground shockwave ring</span>
+            </label>
+            <label class="checkbox-label" for="crest-toggle">
+              <input id="crest-toggle" type="checkbox" checked />
+              <span>Wavefront crest glow</span>
+            </label>
+          </div>
+        </section>
+
+        <footer class="telemetry-bar" aria-label="Animation metrics">
+          <div class="metric">
+            <span class="metric-label">Radius</span>
+            <span id="metric-radius" class="metric-value">0 m</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Buildings</span>
+            <span id="metric-buildings" class="metric-value">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">FPS</span>
+            <span id="metric-fps" class="metric-value">--</span>
+          </div>
+        </footer>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
