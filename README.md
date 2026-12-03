@@ -15,21 +15,12 @@ npm install
 npm run dev
 ```
 
-To build for production (outputs to `docs/` for GitHub Pages) and preview:
+To build for production (outputs to `docs/`) and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
-
-## Deploying to GitHub Pages
-
-Vite is configured in `vite.config.js` with `base: './'` and `build.outDir: 'docs'` (including `.nojekyll` via `public/.nojekyll`), so the built app works at any GitHub Pages subpath (for example, `https://<user>.github.io/maplibre-3d-splash/`):
-
-1. Run `npm run build` after any source changes to refresh `docs/`.
-2. Push the repository (including `docs/`) to GitHub.
-3. In your repository on GitHub, go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select your branch (e.g. `main`) and folder **`/docs`**, then click **Save**.
 
 ## Features
 
@@ -58,12 +49,10 @@ When a wave launches, `BuildingWaveEngine` clears prior states in O(1) via `remo
 ```text
 .
 ├── index.html          # Map container and collapsible control dock
-├── vite.config.js      # Relative base ('./') and build output into docs/
+├── vite.config.js      # Vite config (relative asset base, builds to docs/)
 ├── run.sh              # One-command launcher (installs deps if needed & opens browser)
 ├── package.json        # Vite + MapLibre GL JS dependencies
-├── public/
-│   └── .nojekyll       # Copied into docs/ so GitHub Pages skips Jekyll processing
-├── docs/               # Production static site ready for GitHub Pages (/docs)
+├── docs/               # Built static site
 └── src/
     ├── main.js         # Map initialization, Liberty style setup, and UI bindings
     ├── wave-engine.js  # Radial 3D wave engine, physics profiles, and ground ring layer
